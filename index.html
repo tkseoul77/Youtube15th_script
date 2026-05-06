@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>리얼로펌 15편 | 개인회생 변제금, 이렇게 하면 줄어듭니다</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap');
+:root {
+  --primary:#0f2544; --accent:#d94f2b; --accent2:#f0a500;
+  --bg:#f2ede6; --card:#ffffff; --text:#1a1a2e;
+  --muted:#6b7280; --border:#ddd6cc; --green:#1a5c3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);}
+
+.top-header{background:var(--primary);color:#fff;padding:24px 48px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--accent);}
+.th-left .brand{font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:.6;margin-bottom:6px;}
+.th-left h1{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:700;line-height:1.45;}
+.th-left .meta{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.th-left .meta span{font-size:13px;font-weight:600;color:#1a1a2e;background:#f0e8d8;padding:5px 14px;border-radius:20px;letter-spacing:.3px;}
+.ep-badge{background:var(--accent);color:#fff;font-size:32px;font-weight:900;width:72px;height:72px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Noto Serif KR',serif;}
+.logo-box{background:#fff;border:none;padding:2px;width:64px;height:64px;margin-right:16px;}
+.logo-box img{width:100%;height:100%;object-fit:contain;border-radius:8px;}
+.th-left{display:flex;align-items:flex-start;gap:16px;}
+
+.tab-nav{background:var(--primary);display:flex;padding:0 48px;gap:2px;border-bottom:1px solid rgba(255,255,255,.12);}
+.tab-btn{padding:13px 22px;font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;font-family:'Noto Sans KR',sans-serif;border-bottom:3px solid transparent;transition:all .2s;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--accent2);}
+.tab-btn:hover{color:rgba(255,255,255,.85);}
+
+.section{display:none;padding:36px 48px 80px;max-width:1140px;margin:0 auto;}
+.section.active{display:block;}
+.sec-title{font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:900;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--border);}
+
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.plan-card{background:var(--card);border-radius:12px;padding:24px 26px;border:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.05);}
+.plan-card.full{grid-column:1/-1;}
+.card-label{font-size:15px;letter-spacing:.5px;color:var(--primary);font-weight:800;margin-bottom:14px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4;}
+.plan-card p{font-size:15px;line-height:1.85;color:#444;}
+.plan-card ul{list-style:none;}
+.plan-card ul li{font-size:15px;line-height:1.9;color:#444;padding-left:20px;position:relative;}
+.plan-card ul li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:12px;top:5px;}
+.divider{height:1px;background:var(--border);margin:28px 0;}
+
+.series-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:14px;}
+.series-cell{padding:16px 18px;border-right:1px solid var(--border);}
+.series-cell:last-child{border-right:none;}
+.series-cell.current{background:var(--primary);}
+.wk{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.series-cell.current .wk{color:rgba(255,255,255,.65);}
+.wtitle{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.series-cell.current .wtitle{color:#fff;}
+.wsub{font-size:14px;color:var(--muted);}
+.series-cell.current .wsub{color:rgba(255,255,255,.7);}
+
+.comp-wrap{overflow-x:auto;margin-top:14px;}
+.comp-table{width:100%;border-collapse:collapse;font-size:15px;min-width:700px;}
+.comp-table th{background:var(--primary);color:#fff;padding:12px 14px;text-align:center;font-size:13px;letter-spacing:1px;font-weight:700;}
+.comp-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.7;}
+.comp-table tr:nth-child(even) td{background:#faf8f4;}
+.row-label{font-weight:700;color:var(--primary);font-size:14px;}
+.views{font-weight:900;color:var(--accent);}
+.insight-box{background:#fff8ee;border-left:4px solid var(--accent2);border-radius:0 8px 8px 0;padding:16px 20px;margin-top:14px;font-size:15px;line-height:1.85;color:#444;}
+.insight-box strong{color:var(--primary);}
+
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:14px;}
+.st-card{padding:20px;border-radius:10px;}
+.st-card.take{background:#e8f4ea;border-top:3px solid #2e7d52;}
+.st-card.diff{background:#fef0e8;border-top:3px solid var(--accent);}
+.st-card.pos{background:#e8edf8;border-top:3px solid var(--primary);}
+.st-card h5{font-size:14px;letter-spacing:.5px;margin-bottom:12px;font-weight:800;}
+.st-card.take h5{color:#2e7d52;}
+.st-card.diff h5{color:var(--accent);}
+.st-card.pos h5{color:var(--primary);}
+.st-card ul{list-style:none;}
+.st-card ul li{font-size:15px;line-height:1.8;color:#444;padding-left:16px;position:relative;}
+.st-card ul li::before{content:'·';position:absolute;left:0;font-weight:900;}
+
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+.ins-card{background:var(--card);border-radius:10px;padding:20px 22px;border:1px solid var(--border);}
+.ins-card h5{font-size:15px;font-weight:800;color:var(--primary);margin-bottom:12px;}
+.ins-card ul{list-style:none;}
+.ins-card ul li{font-size:15px;line-height:1.8;color:#444;padding-left:18px;position:relative;}
+.ins-card ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:12px;}
+
+.slide-controls{background:var(--card);border-radius:12px;padding:16px 24px;margin-bottom:24px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.sc-left{display:flex;flex-direction:column;gap:4px;}
+.sc-counter{font-size:13px;color:var(--muted);}
+.sc-counter strong{font-size:22px;color:var(--primary);font-weight:900;}
+.sc-part{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:700;}
+.sc-dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.sc-dot{width:9px;height:9px;border-radius:50%;background:var(--border);cursor:pointer;transition:all .2s;}
+.sc-dot.active{background:var(--accent);transform:scale(1.5);}
+.sc-nav{display:flex;gap:8px;}
+.sc-btn{padding:9px 24px;border-radius:8px;border:none;cursor:pointer;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:700;transition:all .2s;}
+.sc-btn.prev{background:var(--bg);color:var(--primary);border:1px solid var(--border);}
+.sc-btn.next{background:var(--accent);color:#fff;}
+.sc-btn:hover{opacity:.85;}
+.sc-btn:disabled{opacity:.3;cursor:not-allowed;}
+
+.slide{display:none;animation:fadeUp .25s ease;}
+.slide.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.slide-card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 6px 32px rgba(0,0,0,.12);border:1px solid var(--border);}
+
+.s-head{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;}
+.s-head.intro{background:#0f2544;}
+.s-head.body{background:#1a3a5c;}
+.s-head.body2{background:#4a148c;}
+.s-head.body3{background:#1b4d1b;}
+.s-head.warn{background:#7f1900;}
+.s-head.close{background:#3d1f5e;}
+.s-head-left{display:flex;align-items:center;gap:16px;}
+.s-num{font-size:13px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.55);}
+.s-part-tag{font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:4px 14px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;}
+.s-head-title{font-family:'Noto Serif KR',serif;font-size:20px;color:#fff;font-weight:700;background:rgba(255,255,255,.12);padding:6px 18px;border-radius:8px;letter-spacing:.3px;border-left:3px solid var(--accent2);}
+.s-time{font-size:13px;color:rgba(255,255,255,.5);}
+
+.s-body{display:grid;grid-template-columns:1fr 2.2fr 1fr;min-height:340px;}
+.s-col{padding:28px 26px;}
+.s-col+.s-col{border-left:1px solid var(--border);}
+.col-q{background:#fafaf8;}
+.col-a{background:#ffffff;}
+.col-sub{background:#faf8f4;}
+.col-label{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+.q-text{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;color:var(--primary);line-height:1.55;word-break:keep-all;}
+.a-text{font-size:16px;line-height:1.95;color:#222;word-break:keep-all;}
+.a-text strong{color:var(--primary);font-weight:700;}
+.a-text .hl{color:var(--accent);font-weight:700;}
+.a-text .good{color:var(--green);font-weight:700;}
+.a-text .danger{color:#c62828;font-weight:700;}
+.a-text .pt-box{background:#f0f4ff;border-left:3px solid var(--primary);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .warn-box{background:#fff8ee;border-left:3px solid var(--accent2);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .danger-box{background:#fff0ee;border-left:3px solid #c62828;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .good-box{background:#f0fff4;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.85;}
+.a-text .cmp-row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap;}
+.a-text .ci{flex:1;min-width:130px;padding:13px 15px;border-radius:8px;font-size:14.5px;line-height:1.65;}
+.a-text .ci.blue{background:#e8edf8;color:#1a2d5a;border-top:2px solid #1a2d5a;}
+.a-text .ci.red{background:#fdeaea;color:#a32020;border-top:2px solid var(--accent);}
+.a-text .ci.orange{background:#fff3e0;color:#b35c00;border-top:2px solid var(--accent2);}
+.a-text .ci.green{background:#e8f5e9;color:#1b4d1b;border-top:2px solid var(--green);}
+.ci-lbl{font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:5px;}
+.ci-val{font-size:15px;font-weight:700;line-height:1.5;}
+.sub-tag{display:inline-block;background:var(--primary);color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:8px;margin-bottom:12px;line-height:1.4;word-break:keep-all;}
+.kw-list{display:flex;flex-direction:column;gap:7px;margin-top:12px;}
+.kw-item{font-size:14px;padding:7px 12px;border-radius:6px;background:#f0f4ff;color:var(--primary);font-weight:500;}
+.sub-note{font-size:14px;color:var(--muted);line-height:1.75;margin-top:12px;border-top:1px solid var(--border);padding-top:12px;}
+.s-foot{background:#f9f7f4;border-top:1px solid var(--border);padding:12px 28px;display:flex;align-items:center;justify-content:space-between;}
+.s-foot .timing{font-size:13px;color:var(--muted);}
+.s-foot .tip{font-size:13.5px;color:var(--accent);font-weight:700;background:#fff3ee;padding:5px 14px;border-radius:20px;}
+
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.sum-card{background:var(--card);border-radius:12px;padding:22px;border:1px solid var(--border);border-top:3px solid var(--accent);}
+.sum-lbl{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.5px;}
+.sum-val{font-size:24px;font-weight:900;color:var(--primary);}
+.sum-sub{font-size:14px;color:#555;margin-top:6px;font-weight:500;}
+.code-block{background:#1a1a2e;border-radius:12px;padding:24px;color:#e8e8f0;font-family:monospace;font-size:13px;line-height:1.8;overflow-x:auto;margin-top:20px;}
+.ht{color:#79c0ff;} .ha{color:#d2a8ff;} .hv{color:#a5d6ff;} .hc{color:#8b949e;}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div class="th-left">
+    <div class="logo-box">
+      <img src="data:image/jpeg;base64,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" alt="리얼로펌 로고">
+    </div>
+    <div>
+      <div class="brand">리얼로펌 유튜브 원고 시스템</div>
+      <h1>개인회생 변제금, 이렇게 하면 줄어듭니다<br>— 법원이 인정하는 감면 포인트 4가지</h1>
+      <div class="meta">
+        <span>📅 2026. 05</span><span>🎬 제15편</span><span>⏱ 7~8분</span>
+        <span>📁 개인회생·파산 시리즈</span><span>🎯 전문성형 + 전환형</span>
+      </div>
+    </div>
+  </div>
+  <div class="ep-badge">15</div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('plan',this)">📄 기획서</button>
+  <button class="tab-btn" onclick="showTab('html',this)">🔖 제목 · 구성 · SEO · 키워드</button>
+  <button class="tab-btn" onclick="showTab('script',this)">📺 대본 슬라이드</button>
+</div>
+
+<!-- ============================= 기획서 ============================= -->
+<div class="section active" id="section-plan">
+
+  <div class="sec-title">STEP 1 · 4주 시리즈 기획 — 개인회생 실전 운용 시리즈</div>
+  <div class="plan-card full">
+    <div class="series-row">
+      <div class="series-cell"><div class="wk">12주차 (완료)</div><div class="wtitle">개인회생 신청 타이밍</div><div class="wsub">12편</div></div>
+      <div class="series-cell"><div class="wk">13주차 (완료)</div><div class="wtitle">나도 개인회생 될까</div><div class="wsub">13편 · 자격 판단</div></div>
+      <div class="series-cell"><div class="wk">14주차 (완료)</div><div class="wtitle">개인회생 변제금이란</div><div class="wsub">14편 · 변제금 구조 이해</div></div>
+      <div class="series-cell current"><div class="wk">15주차 ← 이번 영상</div><div class="wtitle">변제금 합법적으로 줄이는 법</div><div class="wsub">15편 · 감면 포인트 4가지</div></div>
+    </div>
+    <p style="margin-top:14px;font-size:15px;color:var(--muted);">흐름: "신청 타이밍" → "자격 판단" → "변제금 구조" → <strong style="color:var(--accent);">"변제금 줄이는 법 (이번)"</strong></p>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 2 · 제작 배경</div>
+  <div class="plan-grid">
+    <div class="plan-card">
+      <div class="card-label">왜 지금 이 주제인가</div>
+      <ul>
+        <li>개인회생 신청 후 첫 번째 질문 → "변제금 얼마 나올까요?"</li>
+        <li>같은 소득인데 금액이 다르다는 경험담 → "억울함" 검색 폭발</li>
+        <li>2026년 최저생계비 인상 → 변제금 변동 관심 고조</li>
+        <li>법무사·변호사마다 제시 금액이 다른 이유에 대한 궁금증</li>
+        <li>상위채널 동일 주제 누적 조회수 15만+ → 시장 수요 검증 완료</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <div class="card-label">타겟 시청자</div>
+      <ul>
+        <li>개인회생 신청을 결심했지만 변제금 규모가 걱정인 사람</li>
+        <li>상담 전 "대략 얼마 내면 되는지" 미리 파악하려는 사람</li>
+        <li>변호사마다 제시 금액이 달라 혼란스러운 사람</li>
+        <li>"어차피 다 내야 한다"고 오해하고 포기하려는 사람</li>
+        <li>부양가족·추가생계비 등 인정 항목을 모르는 사람</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 3 · 경쟁 영상 분석표</div>
+  <div class="plan-card full">
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr><th>항목</th><th>① 회생의고수 김민성</th><th>② 든든 황준선 변호사</th><th>③ 스탠다드 이은성 변호사</th><th>④ 김용철 법무사</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-label">채널명</td><td>회생의고수 김민성변호사</td><td>든든 황준선변호사</td><td>시원한 회생 스탠다드</td><td>김용철 법무사 깨알지식</td></tr>
+          <tr><td class="row-label">조회수</td><td class="views">5,300회 (3개월) / 2,225회 (신규)</td><td class="views">146회</td><td class="views">199회</td><td class="views">71회</td></tr>
+          <tr><td class="row-label">영상 제목</td><td>합법적으로 개인회생 변제금 줄이는 방법 / 간단하게 설명</td><td>개인회생 월 변제금 줄이는 5가지 노하우</td><td>이 조건 하나로 변제금이 이렇게 달라집니다</td><td>개인회생 매월 변제금 대폭 줄이는 방법</td></tr>
+          <tr><td class="row-label">콘텐츠 특징</td><td>구어체 친근함. "법원 설득"이라는 철학 강조</td><td>5가지 넘버링. 구체 수치 (서울 주거비 58.9만원 등)</td><td>부양가족 단일 주제 집중. 사례 계산 강함</td><td>4가지 분류. 면제재산 항목 상세 설명</td></tr>
+          <tr><td class="row-label">주요 내용</td><td>소득·생계비·재산 공식 설명. 청산가치 낮추기</td><td>실소득 최소화, 부양가족, 추가생계비, 변제기간, 청산가치</td><td>배우자 부양가족 인정 기준 변화. 맞벌이 비교 계산</td><td>부양가족, 추가생계비, 영업비용, 면제재산 4가지</td></tr>
+          <tr><td class="row-label">핵심 강점</td><td><strong>구어체 + "법원 설득" 철학 → 채널 신뢰도 최강</strong></td><td>5가지 정리 구조. 항목별 상세 수치 제공</td><td><strong>배우자 인정 요건 변화 + 차액 3,500만원 체감 강렬</strong></td><td>면제재산(보증금 공제) 설명으로 차별화</td></tr>
+          <tr><td class="row-label">약점</td><td>계산 예시 부족. 이론적 설명 위주</td><td>채널 규모 작아 신뢰도 형성 미흡</td><td>부양가족 이외 항목 설명 없음. 주제 범위 좁음</td><td>화면 구성 단조로움. 시청 유지율 낮을 가능성</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="insight-box"><strong>📊 핵심 인사이트:</strong> 경쟁 채널들은 모두 <strong>"항목 나열형"</strong>으로 구성되어 있어 정보는 많으나 감정 연결이 약하다. 이은성 채널의 <strong>"배우자 한 명으로 36개월 3,528만원 차이"</strong>라는 체감형 계산이 가장 반응이 좋았으며, 우리는 이 구조에 리얼 케이스 서사를 더해야 한다.</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 4 · 우리 채널 전략</div>
+  <div class="plan-card full">
+    <div class="strategy-grid">
+      <div class="st-card take">
+        <h5>✅ 가져갈 것</h5>
+        <ul>
+          <li>체감형 계산 구조 — "월 X만원 × 36개월 = Y만원"</li>
+          <li>항목별 설명 (부양가족·추가생계비·청산가치·소득)</li>
+          <li>구체적 기준 수치 (2026년 1인 154만원, 2인 252만원)</li>
+          <li>배우자 부양가족 인정 요건 변화 포함</li>
+          <li>"법원이 보는 기준" 철학 언급으로 신뢰 확보</li>
+        </ul>
+      </div>
+      <div class="st-card diff">
+        <h5>🔥 차별화할 것</h5>
+        <ul>
+          <li>항목 나열 X → 실제 상담 케이스 중심 스토리텔링</li>
+          <li>"억지 감면 = 역효과" 균형잡힌 경고 파트 필수 추가</li>
+          <li>법원이 왜 그걸 인정하는가 → 철학까지 설명</li>
+          <li>경쟁사: 방법만 말함 → 리얼: 결과(3년 버팀) 관점</li>
+          <li>리스크 없는 감면 vs 리스크 있는 감면 명확 구분</li>
+        </ul>
+      </div>
+      <div class="st-card pos">
+        <h5>🎯 포지셔닝</h5>
+        <ul>
+          <li><strong>"숫자가 달라지는 이유를 설명해주는 변호사"</strong></li>
+          <li>줄이는 방법이 아니라 "지속 가능한 계획" 관점</li>
+          <li>법률 정보가 아닌 삶의 운용 전략을 말한다</li>
+          <li>부산 리얼 케이스 채널 → 현장 신뢰 극대화</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title">STEP 5 · 참고 영상 스크립트 분석 & 인사이트</div>
+  <div class="plan-card full">
+    <div class="insight-grid">
+      <div class="ins-card">
+        <h5>🔥 조회수 터지는 구조 패턴</h5>
+        <ul>
+          <li>오프닝: "같은 빚인데 왜 다른가" → 비교 자극</li>
+          <li>체감형 수치: 월 차이 → 36개월 총액으로 환산</li>
+          <li>공식 설명은 30초 이내 간단하게 → 빠른 본론 진입</li>
+          <li>케이스 삽입: "제 상담 케이스인데요" 신뢰 구조</li>
+          <li>마무리: "지속 가능한 계획"으로 철학 마무리</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>💬 시청자 반응 좋은 표현 추출</h5>
+        <ul>
+          <li>"배우자 한 명 인정받고 안 받고 — 굉장히 중요합니다" (이은성)</li>
+          <li>"이게 36개월이 되면 엄청난 차이가 납니다" (이은성)</li>
+          <li>"법원은 결국 이 사람이 버틸 수 있느냐를 봅니다" (GPT기획)</li>
+          <li>"결국 원칙을 어떻게 설득하느냐의 문제" (김민성)</li>
+          <li>"혼자 고민하지 마시고 경험 있는 전문가와 상담을" (황준선)</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>📌 리얼 채널 적용 인사이트</h5>
+        <ul>
+          <li>핵심 트리거: "월 98만원 차이 → 36개월 3,528만원"</li>
+          <li>2026년 최저생계비 수치 명확히 → 신뢰도 상승</li>
+          <li>"법원이 왜 인정하는가"까지 설명 → 차원이 다름</li>
+          <li>주의사항 파트로 균형감 → 공정한 채널 포지셔닝</li>
+          <li>클로징: "3년 버팀"이 핵심 → 상담 유도 자연스럽게</li>
+        </ul>
+      </div>
+      <div class="ins-card">
+        <h5>⚠️ 경쟁사 실수 — 우리가 피해야 할 것</h5>
+        <ul>
+          <li>공식 설명에 너무 많은 시간 → 중반 이탈 유발</li>
+          <li>"무조건 줄이면 된다" → 감면 실패 케이스 생략</li>
+          <li>법률 용어(기타생계비·청산가치보장원칙) 설명 없이 사용</li>
+          <li>리스크 경고 없음 → 허위 소명 유도 오해 가능성</li>
+          <li>감정 연결 없는 나열 → 체류시간 짧아짐</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= 대본 ============================= -->
+<div class="section" id="section-script">
+
+  <div class="slide-controls">
+    <div class="sc-left">
+      <div class="sc-counter">슬라이드 <strong id="cur-num">1</strong> / 9</div>
+      <div class="sc-part" id="cur-part">인트로</div>
+    </div>
+    <div class="sc-dots" id="dot-container"></div>
+    <div class="sc-nav">
+      <button class="sc-btn prev" id="btn-prev" onclick="moveSlide(-1)" disabled>◀ 이전</button>
+      <button class="sc-btn next" id="btn-next" onclick="moveSlide(1)">다음 ▶</button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <div class="slide active" data-part="인트로 1 — 훅">
+    <div class="slide-card">
+      <div class="s-head intro">
+        <div class="s-head-left"><span class="s-num">SLIDE 01</span><span class="s-part-tag">인트로</span><span class="s-head-title">훅 — 같은 빚, 다른 변제금</span></div>
+        <span class="s-time">0:00 ~ 0:35</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"변호사님, 친구 둘이 개인회생을 신청했는데 빚은 비슷한데 한 명은 월 40만원, 다른 한 명은 월 130만원을 낸다고 해요. 왜 이렇게 차이가 납니까?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            이 질문, 정말 많이 받습니다.<br><br>
+            <span class="hl">"나는 왜 이렇게 많이 내야 하나?"</span><br>
+            이 억울함, 충분히 이해합니다.<br><br>
+            결론부터 말씀드리면, 그 차이는<br>
+            <strong>누군가가 더 성실하게 법원에 소명했기 때문입니다.</strong><br><br>
+            변제금이라는 건 법원이 일방적으로 정하는 게 아니에요.<br>
+            여러분의 실제 상황을 <span class="hl">얼마나 정확하게 입증하느냐</span>에 따라<br>
+            같은 소득이라도 결과가 완전히 달라집니다.<br><br>
+            오늘 영상 끝까지 보시면,<br>
+            <strong>법원이 인정하는 감면 포인트 4가지를 아시게 됩니다.</strong>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">같은 빚<br>다른 변제금</div>
+          <div class="kw-list">
+            <div class="kw-item">개인회생 변제금</div>
+            <div class="kw-item">변제금 줄이는 법</div>
+            <div class="kw-item">가용소득 계산</div>
+          </div>
+          <div class="sub-note">✎ 카메라: 정면. 차분하지만 자신감 있는 표정으로 시작</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 35초</span><span class="tip">🎬 오프닝 훅 — 비교 심리 자극</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide" data-part="인트로 2 — 변제금 공식">
+    <div class="slide-card">
+      <div class="s-head intro">
+        <div class="s-head-left"><span class="s-num">SLIDE 02</span><span class="s-part-tag">인트로</span><span class="s-head-title">변제금이 어떻게 계산되는가 — 30초 정리</span></div>
+        <span class="s-time">0:35 ~ 1:10</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"그럼 변제금은 어떻게 계산되는 건가요? 기본 원리를 먼저 알아야 할 것 같아서요."</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            공식은 생각보다 단순합니다.<br><br>
+            <div class="pt-box">
+              <strong>① 월 소득</strong>에서 <strong>② 생계비</strong>를 빼면 <strong>③ 가용소득</strong>이 나오고<br>
+              그 가용소득을 <strong>④ 변제기간(보통 36개월)</strong>동안 냅니다.<br><br>
+              단, 총 납부액이 <strong>⑤ 청산가치(내 보유 재산)</strong>보다는 많아야 합니다.
+            </div>
+            즉, 변제금을 줄이려면<br>
+            이 5개 숫자 중 하나라도 유리하게 인정받으면 됩니다.<br><br>
+            <span class="hl">그 방법이 오늘 말씀드릴 4가지입니다.</span><br><br>
+            소득을 줄이거나, 생계비를 늘리거나,<br>
+            재산을 낮추거나, 기간을 조정하거나.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">가용소득 =<br>소득 − 생계비</div>
+          <div class="kw-list">
+            <div class="kw-item">청산가치 보장 원칙</div>
+            <div class="kw-item">변제기간 36개월</div>
+          </div>
+          <div class="sub-note">✎ 화면: 공식을 순서대로 보여주는 자막 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 35초</span><span class="tip">📊 공식 간결하게 — 길면 이탈</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide" data-part="본론 1 — 부양가족">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 03</span><span class="s-part-tag">본론 1</span><span class="s-head-title">감면 포인트 ① 부양가족 — 가장 큰 차이가 여기서 납니다</span></div>
+        <span class="s-time">1:10 ~ 2:20</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"4가지 중 첫 번째가 뭔가요? 가장 크게 영향을 주는 게 뭔지요."</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            단연코 <strong>부양가족</strong>입니다.<br><br>
+            2026년 기준 최저생계비가,<br>
+            1인 가구는 월 <strong>154만원</strong>,<br>
+            2인 가구가 되면 월 <strong>252만원</strong>으로 올라갑니다.<br><br>
+            실제로 제가 상담했던 케이스로 설명드릴게요.<br>
+            월 소득 <strong>320만원</strong>인 분이 계셨는데,<br>
+            <div class="cmp-row">
+              <div class="ci red"><div class="ci-lbl">1인 가구 (배우자 미인정)</div><div class="ci-val">320만 − 154만 = 월 166만원<br>× 36개월 = 총 5,976만원 납부</div></div>
+              <div class="ci green"><div class="ci-lbl">2인 가구 (배우자 인정)</div><div class="ci-val">320만 − 252만 = 월 68만원<br>× 36개월 = 총 2,448만원 납부</div></div>
+            </div>
+            <span class="hl">차이가 3,528만원입니다.</span><br><br>
+            배우자 한 명 인정받고 안 받고의 차이가 이 정도예요.<br>
+            최근 법원이 <strong>전업주부 배우자도 부양가족으로 인정</strong>하는 방향으로<br>
+            기준이 유연해졌습니다. 미성년 자녀 양육 중이거나 소득이 없다면<br>
+            적극적으로 주장해 보셔야 합니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">부양가족 1명<br>= 3,528만원 차이</div>
+          <div class="kw-list">
+            <div class="kw-item">1인 154만 → 2인 252만</div>
+            <div class="kw-item">전업주부 배우자 인정</div>
+            <div class="kw-item">미성년 자녀 부양</div>
+          </div>
+          <div class="sub-note">✎ 화면: 두 케이스 비교 그래픽 권장<br>✎ 수치 검산: 166만 × 36 = 5,976만 ✓ / 68만 × 36 = 2,448만 ✓ / 차이: 3,528만 ✓</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 65초</span><span class="tip">💡 핵심 수치 자막으로 크게 강조</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide" data-part="본론 2 — 추가생계비">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 04</span><span class="s-part-tag">본론 2</span><span class="s-head-title">감면 포인트 ② 추가생계비 — 놓치면 손해인 항목들</span></div>
+        <span class="s-time">2:20 ~ 3:30</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"부양가족 외에도 생계비를 더 늘릴 방법이 있나요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            네, 있습니다. 기본 생계비 외에<br>
+            <span class="hl">추가로 인정받을 수 있는 항목</span>들이 있는데요.<br><br>
+            <div class="pt-box">
+              <strong>주거비 (월세)</strong><br>
+              기본 생계비에 포함된 주거비가 현실보다 낮을 경우,<br>
+              실제 월세와의 차액을 추가로 인정받을 수 있습니다.<br>
+              부산 기준도 실제 월세가 높다면 적극 주장하세요.<br><br>
+              <strong>의료비</strong><br>
+              지병으로 매달 정기적으로 병원을 다니신다면,<br>
+              진단서와 영수증 내역을 제출해 인정받을 수 있습니다.<br><br>
+              <strong>교육비</strong><br>
+              미성년 자녀의 필수 교육비도 자료를 갖추면<br>
+              추가생계비로 반영 가능합니다.
+            </div>
+            중요한 건 <span class="hl">자료를 미리 준비해야</span> 한다는 겁니다.<br>
+            법원은 주장만으론 인정해 주지 않습니다.<br>
+            <strong>영수증, 처방전, 계약서 — 이게 변제금을 낮추는 실제 무기입니다.</strong>
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">자료 = 변제금<br>낮추는 무기</div>
+          <div class="kw-list">
+            <div class="kw-item">월세 차액 추가 인정</div>
+            <div class="kw-item">의료비 진단서 필요</div>
+            <div class="kw-item">교육비 자료 준비</div>
+          </div>
+          <div class="sub-note">✎ 화면: 3가지 항목 체크리스트 형태 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 65초</span><span class="tip">📋 항목 체크리스트 자막 권장</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide" data-part="본론 3 — 청산가치">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 05</span><span class="s-part-tag">본론 3</span><span class="s-head-title">감면 포인트 ③ 청산가치 낮추기 — 재산이 곧 변제 하한선</span></div>
+        <span class="s-time">3:30 ~ 4:30</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"청산가치라는 말이 자꾸 나오는데, 이게 변제금이랑 어떻게 연결되는 건가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            쉽게 설명하면 이렇습니다.<br><br>
+            <span class="hl">"지금 당신이 가진 재산보다는 더 갚아야 한다"</span><br>
+            이게 개인회생의 핵심 원칙 중 하나예요.<br><br>
+            예를 들어 내 재산이 2천만원이면,<br>
+            36개월 동안 최소 2천만원은 넘게 내야 합니다.<br>
+            <strong>재산이 많을수록 변제금이 올라가는 구조입니다.</strong><br><br>
+            그러면 어떻게 해야 하나? 재산 가치를 정확하게 입증해야 합니다.<br><br>
+            <div class="good-box">
+              토지·빌라·중고차 같은 경우 법원과 시세 인식이 다를 수 있습니다.<br>
+              실거래 사례, 시세 확인서, 감정평가 자료를 적극 제출해서<br>
+              <strong>실제 가치를 정확히 반영</strong>시키는 게 중요합니다.
+            </div>
+            또한, 전월세 보증금 일정액은 <span class="hl">면제재산</span>으로 공제됩니다.<br>
+            부산·경남 기준으로 임차보증금 8,500만원 이하라면<br>
+            2,800만원까지 재산에서 빠집니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">재산 = 변제<br>하한선</div>
+          <div class="kw-list">
+            <div class="kw-item">청산가치 보장 원칙</div>
+            <div class="kw-item">면제재산 (보증금)</div>
+            <div class="kw-item">실거래가 입증 중요</div>
+          </div>
+          <div class="sub-note">✎ 부산 기준 면제재산 2,800만원 — 자막 크게 표시 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 60초</span><span class="tip">📊 면제재산 금액 자막 강조</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide" data-part="본론 4 — 소득·기간 조정">
+    <div class="slide-card">
+      <div class="s-head body">
+        <div class="s-head-left"><span class="s-num">SLIDE 06</span><span class="s-part-tag">본론 4</span><span class="s-head-title">감면 포인트 ④ 소득 정확히 소명 + 기간 조정</span></div>
+        <span class="s-time">4:30 ~ 5:20</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"소득 쪽에서도 뭔가 할 수 있는 게 있나요? 그리고 기간 조정이라는 게 뭔지요."</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            소득 쪽은 특히 <strong>자영업자나 프리랜서</strong>분들이 챙겨야 합니다.<br><br>
+            사업 운영에 실제로 들어가는 비용 — 재료비, 임차료, 차량 유지비 등을<br>
+            꼼꼼히 정리하면 <span class="hl">순이익이 줄어 가용소득이 낮아집니다.</span><br><br>
+            급여소득자도 성과급이나 일시 수당처럼<br>
+            매달 나오지 않는 항목이 있다면 법원에 소명해야 합니다.<br>
+            안 하면 그게 다 소득으로 잡혀버려요.<br><br>
+            <div class="pt-box">
+              <strong>변제기간 조정</strong>에 대해서도 간략히 말씀드리면,<br>
+              기본은 3년이지만 상황에 따라 5년으로 늘릴 수 있습니다.<br>
+              총 납부액은 같아도 <strong>월 납부금이 줄어드는 효과</strong>가 있어요.<br>
+              반대로 20대 청년이나 전세사기 피해자 등은 2년으로 단축도 가능합니다.
+            </div>
+            이 4가지가 <span class="hl">법원이 공식적으로 인정하는 감면 구조</span>입니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">비용 정리 =<br>소득 낮추기</div>
+          <div class="kw-list">
+            <div class="kw-item">자영업 비용 소명</div>
+            <div class="kw-item">성과급 = 정기소득 아님</div>
+            <div class="kw-item">기간 2~5년 조정 가능</div>
+          </div>
+          <div class="sub-note">✎ "자영업자 = 비용 정리가 변제금 결정한다" 자막 권장</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 50초</span><span class="tip">🎯 자영업자 타겟 파트 — 구체적 설명</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide" data-part="본론 5 — 절대 하면 안 되는 것">
+    <div class="slide-card">
+      <div class="s-head warn">
+        <div class="s-head-left"><span class="s-num">SLIDE 07</span><span class="s-part-tag">주의</span><span class="s-head-title">이건 절대 하면 안 됩니다 — 억지 감면의 역효과</span></div>
+        <span class="s-time">5:20 ~ 6:10</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"그럼 이걸 몰랐던 분들이 혼자 무리하게 줄이려고 하다가 문제가 생기는 경우도 있겠네요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            네, 실제로 있습니다. 그래서 이 부분은 반드시 말씀드려야 해요.<br><br>
+            <div class="danger-box">
+              <strong class="danger">❌ 하면 안 되는 것 3가지</strong><br><br>
+              <strong>① 갑작스러운 소득 감소</strong><br>
+              "이 달부터 갑자기 소득이 줄었습니다" — 법원은 바로 의심합니다.<br>
+              합리적인 사유 없이 급격히 낮아진 소득은 조건부 인가로 이어질 수 있어요.<br><br>
+              <strong>② 허위 부양가족 신청</strong><br>
+              실제 부양하지 않으면서 부양가족으로 올리는 건 법원에서 걸립니다.<br>
+              금융 거래 내역, 주민등록등본 — 다 확인합니다.<br><br>
+              <strong>③ 재산 임의 처분</strong><br>
+              개인회생 신청 직전 재산을 빼돌리거나 가족에게 이전하면<br>
+              기각 또는 면책 불허 사유가 됩니다.
+            </div>
+            중요한 건 <span class="hl">거짓 서류가 아니라 실제 상황을 잘 입증하는 것</span>입니다.<br>
+            법원은 원칙대로 합니다. 그 원칙을 얼마나 잘 활용하느냐가 차이를 만들어요.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">거짓 말고<br>정확한 입증</div>
+          <div class="kw-list">
+            <div class="kw-item">조건부 인가 리스크</div>
+            <div class="kw-item">기각 사유 3가지</div>
+          </div>
+          <div class="sub-note">✎ 화면: 빨간 경고 박스 자막으로 강조<br>✎ 목소리 톤 진지하게 — 신뢰 구조 핵심 파트</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 55초</span><span class="tip">⚠️ 균형감 — 공정한 채널 포지셔닝</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide" data-part="본론 6 — 리얼 케이스">
+    <div class="slide-card">
+      <div class="s-head body3">
+        <div class="s-head-left"><span class="s-num">SLIDE 08</span><span class="s-part-tag">리얼케이스</span><span class="s-head-title">같은 조건, 다른 결과 — 실제 상담 케이스</span></div>
+        <span class="s-time">6:10 ~ 6:55</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"실제로 이런 포인트들을 잘 챙겨서 변제금이 크게 낮아진 케이스가 있으신가요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            네, 있습니다.<br>
+            제가 직접 담당했던 케이스인데요.<br><br>
+            40대 직장인 분이셨는데, 처음 혼자 알아보다가 오셨을 때<br>
+            <strong>"대략 월 110만원 나온다고 들었어요"</strong>라고 하셨습니다.<br><br>
+            저희가 상담에서 확인해보니,<br>
+            배우자가 전업주부였고 미성년 자녀가 한 명 있었어요.<br>
+            그 부분을 제대로 소명하고,<br>
+            실제 월세 차액도 추가생계비로 입증했습니다.<br><br>
+            결과는 <span class="hl">월 43만원으로 확정</span>됐습니다.<br><br>
+            <strong>처음 예상 110만원과 비교하면 67만원 차이,</strong><br>
+            36개월이면 <span class="hl">2,412만원 차이</span>입니다.<br><br>
+            이게 바로 정확한 소명의 힘입니다.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">110만 → 43만원<br>2,412만원 차이</div>
+          <div class="kw-list">
+            <div class="kw-item">배우자 + 자녀 소명</div>
+            <div class="kw-item">월세 추가생계비</div>
+            <div class="kw-item">정확한 소명 = 결과</div>
+          </div>
+          <div class="sub-note">✎ 수치 검산: 67만 × 36 = 2,412만 ✓<br>✎ 케이스는 익명 처리 (실제 또는 합성)</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 50초</span><span class="tip">💬 공감 → 케이스 → 수치 → 결론</span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide" data-part="마무리 — 정리 + CTA">
+    <div class="slide-card">
+      <div class="s-head close">
+        <div class="s-head-left"><span class="s-num">SLIDE 09</span><span class="s-part-tag">마무리</span><span class="s-head-title">정리 + 상담 유도</span></div>
+        <span class="s-time">6:55 ~ 7:35</span>
+      </div>
+      <div class="s-body">
+        <div class="s-col col-q">
+          <div class="col-label">🎙 PD 질문</div>
+          <div class="q-text">"오늘 내용 마지막으로 정리해 주신다면요?"</div>
+        </div>
+        <div class="s-col col-a">
+          <div class="col-label">💬 대표 설명</div>
+          <div class="a-text">
+            오늘 핵심 4가지 정리해 드리겠습니다.<br><br>
+            <div class="pt-box">
+              <strong>1.</strong> 부양가족 — 배우자·자녀 인정받으면 수천만원 차이<br>
+              <strong>2.</strong> 추가생계비 — 월세·병원비·교육비는 자료가 있어야 인정<br>
+              <strong>3.</strong> 청산가치 — 재산 가치를 정확히 입증, 면제재산 놓치지 말 것<br>
+              <strong>4.</strong> 소득 정확 소명 — 자영업자는 비용 정리가 핵심
+            </div>
+            많은 분들이 <span class="hl">"어차피 다 내야 하는 거 아닌가"</span>라고 포기하고 오시는데,<br>
+            그렇지 않습니다.<br><br>
+            <strong>변제금은 정해진 숫자가 아니에요.</strong><br>
+            여러분의 실제 삶을 얼마나 정확하게 법원에 알리느냐가 결정합니다.<br><br>
+            저희는 그 과정을 함께합니다.<br>
+            궁금하신 분들, 부담 없이 연락 주세요.
+          </div>
+        </div>
+        <div class="s-col col-sub">
+          <div class="col-label">📌 자막</div>
+          <div class="sub-tag">변제금은<br>정해진 숫자가 아니다</div>
+          <div class="kw-list">
+            <div class="kw-item">리얼로펌 무료 상담</div>
+            <div class="kw-item">smileagain4u.com</div>
+            <div class="kw-item">구독 + 좋아요</div>
+          </div>
+          <div class="sub-note">✎ 화면 하단: smileagain4u.com 링크 자막<br>✎ 아웃트로: 부드럽고 따뜻하게</div>
+        </div>
+      </div>
+      <div class="s-foot"><span class="timing">⏱ 약 45초</span><span class="tip">📞 CTA: 압박 없이 부드럽게</span></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================= SEO ============================= -->
+<div class="section" id="section-html">
+  <div class="sec-title">🔖 제목 · 구성 · SEO · 키워드</div>
+
+  <div class="sum-grid">
+    <div class="sum-card"><div class="sum-lbl">총 슬라이드</div><div class="sum-val">9장</div><div class="sum-sub">인트로 2 · 본론 6 · 마무리 1</div></div>
+    <div class="sum-card"><div class="sum-lbl">예상 영상 길이</div><div class="sum-val">7~8분</div><div class="sum-sub">전문성형 + 전환형</div></div>
+    <div class="sum-card"><div class="sum-lbl">핵심 키워드</div><div class="sum-val">감면형</div><div class="sum-sub">변제금 줄이는 법</div></div>
+    <div class="sum-card"><div class="sum-lbl">콘텐츠 유형</div><div class="sum-val">전환형</div><div class="sum-sub">정보형 → 상담 유도</div></div>
+  </div>
+
+  <div class="plan-card full">
+    <div class="card-label">📋 썸네일 &amp; 제목 후보</div>
+    <table class="comp-table" style="margin-top:10px;">
+      <thead><tr><th style="text-align:center;">구분</th><th style="text-align:center;">안</th><th style="text-align:center;">전략 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="row-label">제목 1안 ★추천</td><td><strong>같은 빚인데 왜 누구는 월 40만원, 누구는 월 130만원 낼까요?</strong></td><td>비교 심리 + 억울함 자극 → 클릭 유도 최강</td></tr>
+        <tr><td class="row-label">제목 2안</td><td><strong>개인회생 변제금, 법원이 인정하는 감면 포인트 4가지</strong></td><td>전문성 + 검색 유입 안정형</td></tr>
+        <tr><td class="row-label">제목 3안</td><td><strong>이걸 모르면 개인회생 변제금 더 냅니다 — 부양가족부터 확인하세요</strong></td><td>손실 회피 + 행동 유도형</td></tr>
+        <tr><td class="row-label">썸네일 1안 ★추천</td><td>"월 110만원 → 43만원" + 변호사 정면 컷</td><td>구체 수치 + 신뢰 얼굴</td></tr>
+        <tr><td class="row-label">썸네일 2안</td><td>"부양가족 1명 = 3,528만원 차이" + 비교 도식</td><td>체감형 수치 강렬</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="plan-card full" style="margin-top:20px;">
+    <div class="card-label">🔖 해시태그 &amp; SEO 설명</div>
+    <p style="margin-top:8px;font-size:15px;line-height:2.2;color:#444;">
+      <strong>#개인회생변제금 #변제금줄이기 #개인회생비용 #가용소득 #추가생계비 #부양가족인정 #청산가치 #개인회생파산 #부산개인회생 #채무탈출</strong>
+    </p>
+    <p style="margin-top:10px;font-size:14px;color:var(--muted);">
+      📝 영상 설명란: 개인회생 변제금을 합법적으로 줄이는 4가지 방법을 설명합니다. 부양가족 인정, 추가생계비, 청산가치 낮추기, 소득 정확 소명 — 리얼로펌이 직접 상담 케이스로 설명합니다. 무료 상담: https://smileagain4u.com/#home
+    </p>
+  </div>
+
+  <div class="code-block">
+<span class="hc">&lt;!-- 리얼로펌 디지털허브 게시용 HTML (15편) --&gt;</span>
+<span class="ht">&lt;article</span> <span class="ha">class</span>=<span class="hv">"reallawfirm-post ep15"</span><span class="ht">&gt;</span>
+
+  <span class="ht">&lt;h1&gt;</span>개인회생 변제금, 이렇게 하면 줄어듭니다 — 법원이 인정하는 감면 포인트 4가지<span class="ht">&lt;/h1&gt;</span>
+
+  <span class="ht">&lt;section&gt;</span>
+    <span class="ht">&lt;h2&gt;</span>감면 포인트 4가지<span class="ht">&lt;/h2&gt;</span>
+    <span class="ht">&lt;ul&gt;</span>
+      <span class="ht">&lt;li&gt;</span>① 부양가족 — 배우자·미성년자녀 인정받으면 수천만원 차이<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>② 추가생계비 — 월세·병원비·교육비 자료 갖추면 인정 가능<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>③ 청산가치 — 실거래가·면제재산 활용으로 재산 기준 낮추기<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>④ 소득 정확 소명 — 자영업자는 비용 정리, 급여자는 일시수당 분리<span class="ht">&lt;/li&gt;</span>
+    <span class="ht">&lt;/ul&gt;</span>
+  <span class="ht">&lt;/section&gt;</span>
+
+  <span class="ht">&lt;section&gt;</span>
+    <span class="ht">&lt;h2&gt;</span>절대 하면 안 되는 것<span class="ht">&lt;/h2&gt;</span>
+    <span class="ht">&lt;ul&gt;</span>
+      <span class="ht">&lt;li&gt;</span>갑작스러운 소득 감소 → 조건부 인가 리스크<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>허위 부양가족 신청 → 기각 사유<span class="ht">&lt;/li&gt;</span>
+      <span class="ht">&lt;li&gt;</span>재산 임의 처분 → 면책 불허 사유<span class="ht">&lt;/li&gt;</span>
+    <span class="ht">&lt;/ul&gt;</span>
+  <span class="ht">&lt;/section&gt;</span>
+
+  <span class="ht">&lt;section&gt;</span>
+    <span class="ht">&lt;h2&gt;</span>결론: 변제금은 정해진 숫자가 아닙니다<span class="ht">&lt;/h2&gt;</span>
+    <span class="ht">&lt;p&gt;</span>여러분의 실제 삶을 얼마나 정확하게 법원에 알리느냐가 결정합니다. 리얼로펌에서 함께 계산해 드립니다. https://smileagain4u.com/#home<span class="ht">&lt;/p&gt;</span>
+  <span class="ht">&lt;/section&gt;</span>
+
+<span class="ht">&lt;/article&gt;</span>
+  </div>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'script') { init(); }
+}
+
+let cur = 0;
+const slides = [];
+const parts = [];
+
+function init() {
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    slides[i] = s;
+    parts[i] = s.dataset.part || '';
+  });
+  buildDots();
+  goTo(0);
+}
+
+function buildDots() {
+  const c = document.getElementById('dot-container');
+  c.innerHTML = '';
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'sc-dot';
+    d.onclick = () => goTo(i);
+    c.appendChild(d);
+  });
+}
+
+function goTo(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.sc-dot').forEach(d => d.classList.remove('active'));
+  slides[n].classList.add('active');
+  document.querySelectorAll('.sc-dot')[n].classList.add('active');
+  document.getElementById('cur-num').textContent = n + 1;
+  document.getElementById('cur-part').textContent = parts[n];
+  document.getElementById('btn-prev').disabled = (n === 0);
+  document.getElementById('btn-next').disabled = (n === slides.length - 1);
+  cur = n;
+}
+
+function moveSlide(dir) {
+  const next = cur + dir;
+  if (next >= 0 && next < slides.length) goTo(next);
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('section-script').classList.contains('active')) {
+    if (e.key === 'ArrowRight') moveSlide(1);
+    if (e.key === 'ArrowLeft') moveSlide(-1);
+  }
+});
+
+window.onload = init;
+</script>
+</body>
+</html>
